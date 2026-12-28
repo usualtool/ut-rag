@@ -10,8 +10,7 @@ class Vector{
         if (!class_exists('SQLite3')) {
             throw new RuntimeException('ext-sqlite3 is required');
         }
-        $isWin = DIRECTORY_SEPARATOR === '\\';
-        $extFile = $extFile ?? ($isWin ? 'vec0.dll' : 'vec0.so');
+        $extFile = $extFile ?? self::detectExtFile();
         $this->db = new SQLite3($dbFile, SQLITE3_OPEN_CREATE | SQLITE3_OPEN_READWRITE);
         $this->db->enableExceptions(true);
         $this->db->busyTimeout(3000);
@@ -23,6 +22,17 @@ class Vector{
         if ($this->db->querySingle("select count(*) from sqlite_master where type='table' and name='chunks'") == 0) {
             $this->db->exec("create table chunks(id integer primary key autoincrement, content text not null, source text not null default '')");
         }
+    }
+    public static function detectExtFile(): string{
+        $arch = strtolower(php_uname('m'));
+        $arm = str_contains($arch, 'aarch64') || str_contains($arch, 'arm64');
+        if (DIRECTORY_SEPARATOR === '\\') {
+            return __DIR__ . '/../ext/vec0-windows-x86_64.dll';
+        }
+        if (PHP_OS === 'Darwin') {
+            return __DIR__ . '/../ext/' . ($arm ? 'vec0-macos-arm64.dylib' : 'vec0-macos-x86_64.dylib');
+        }
+        return __DIR__ . '/../ext/' . ($arm ? 'vec0-linux-arm64.so' : 'vec0-linux-x86_64.so');
     }
     private function loadExtension(string $extFile): void{
         $dir = (string)ini_get('sqlite3.extension_dir');

@@ -23,7 +23,7 @@ $config = [
     'embed_model' => $embedModel,
 ];
 if (DIRECTORY_SEPARATOR !== '\\') {
-    $config['ext_path'] = dirname(__DIR__) . '/ext/vec0.so';
+    $config['ext_path'] = dirname(__DIR__) . '/ext/vec0-linux-x86_64.so';
 }
 if (is_file($config['db_path'])) {
     unlink($config['db_path']);

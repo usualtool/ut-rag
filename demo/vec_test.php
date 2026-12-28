@@ -15,7 +15,7 @@ if (DIRECTORY_SEPARATOR === '\\') {
     $name = $dir !== '' ? 'vec0.dll' : dirname(__DIR__, 2) . '/tmp/vec0.dll';
 } else {
     $dir = ini_get('sqlite3.extension_dir');
-    $name = $dir !== '' ? 'vec0.so' : __DIR__ . '/../ext/vec0.so';
+    $name = $dir !== '' ? 'vec0-linux-x86_64.so' : __DIR__ . '/../ext/vec0-linux-x86_64.so';
 }
 if (!$db->loadExtension($name)) {
     fwrite(STDERR, "loadExtension failed: {$name}\n");
