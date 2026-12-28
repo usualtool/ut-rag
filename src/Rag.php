@@ -58,6 +58,9 @@ class Rag{
     public function count(): int{
         return $this->vec->count();
     }
+    public function sources(): array{
+        return $this->vec->sources();
+    }
     public function close(): void{
         $this->vec->close();
     }

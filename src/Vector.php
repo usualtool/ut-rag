@@ -116,6 +116,14 @@ class Vector{
     public function count(): int{
         return (int)$this->db->querySingle('select count(*) from chunks');
     }
+    public function sources(): array{
+        $result = $this->db->query('select source, count(*) as chunks from chunks group by source order by chunks desc');
+        $rows = [];
+        while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
+            $rows[] = $row;
+        }
+        return $rows;
+    }
     public function getDim(): int{
         return $this->dim;
     }

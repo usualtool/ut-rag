@@ -1,7 +1,7 @@
 {
     "name": "usualtool/ut-rag",
     "description": "UTFramework Extension: RAG knowledge base.",
-    "keywords": ["ut-rag", "usualtool", "UT Framework", "RAG"],
+    "keywords": ["ut-rag", "usualtool", "UTFramework", "RAG"],
     "homepage": "https://gitee.com/usualtool",
     "license": "Apache-2.0",
     "authors": [
