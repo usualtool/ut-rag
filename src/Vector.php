@@ -27,7 +27,7 @@ class Vector{
         $arch = strtolower(php_uname('m'));
         $arm = str_contains($arch, 'aarch64') || str_contains($arch, 'arm64');
         if (DIRECTORY_SEPARATOR === '\\') {
-            return __DIR__ . '/../ext/vec0-windows-x86_64.dll';
+            return __DIR__ . '/../ext/vec0.dll';
         }
         if (PHP_OS === 'Darwin') {
             return __DIR__ . '/../ext/' . ($arm ? 'vec0-macos-arm64.dylib' : 'vec0-macos-x86_64.dylib');
